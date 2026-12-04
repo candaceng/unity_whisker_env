@@ -23,6 +23,4 @@ Python scripts in `Tools/` create manifests and audit captured data:
 - 1D: `prepare_matched_gaussian.py`, with `analyze_shared_contact_candidates.py`.
 - 2D: `matched_gaussian_2d.py`.
 - 3D: `matched_gaussian_3d.py`.
-- Expanded-box variants: `trim_expanded_box.py`, `condition_expanded_box.py`.
 - Conditioned 2.5-pixel extension: `extend_conditioned_2p5px.py`.
-- Common audit: `audit_matched_gaussian.py`.
