@@ -1,0 +1,5 @@
+numpy
+scipy
+Pillow
+# Required by Tools/check_matched_preprocessing.py.
+torch

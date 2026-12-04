@@ -1,29 +1,28 @@
-# Unity Whisker Environment
+# Whisker capture environment
 
-A Unity environment for simulating whisker-based sensing and collecting visual and tactile data. The scene brings together a 3D mouse head, animated whiskers, eye cameras, and nearby objects to study how contact and vision describe the same surroundings.
+Unity **6000.0.35f1** capture code for paired visual and tactile sphere datasets, including
+nominal 1D, 2D, 3D and expanded-box sampling designs.
 
 ![Mouse head, whisker array, and surrounding objects in the Unity scene](docs/images/unity-environment.png)
 
-**Built with:** Unity 6 · C# · Universal Render Pipeline · Python
+## Main code
 
-## Main features
+| Files | Purpose |
+| --- | --- |
+| `Assets/Editor/ControlledSpatialLauncher.cs` | Scene loading and capture configuration |
+| `Assets/Scripts/ControlledSpatialDataset.cs` | Stimulus placement, capture and archive output |
+| `Assets/Scripts/MatchedGaussianBatch.cs` | Batched manifest capture, part of the same class |
+| `Assets/Scripts/VideoWhiskerRecorder.cs` | Image and tactile recording |
+| `Assets/Scripts/Whisker.cs`, `WhiskerManager.cs`, `WhiskerCollisionSegment.cs` | Trajectories and contact measurement |
+| `Assets/Scripts/TrialManager.cs` | Camera and environment setup |
 
-- **Whisker motion:** replays recorded trajectories with interpolation between poses.
-- **Contact detection:** tracks where whiskers touch objects during a sweep.
-- **Visual capture:** records the scene from the right-eye camera as 64 × 64 grayscale images.
-- **Dataset generation:** pairs images with tactile CSVs, with seeded object placement, metadata, and ZIP batching for larger runs.
+## Sampling and validation
 
-The current recording pipeline uses 30 right-side whiskers across 51 poses per trial. Scene objects, camera settings, and trial parameters can be adjusted in the Unity Editor.
+Python scripts in `Tools/` create manifests and audit captured data:
 
-## Getting started
-
-1. Open the project in **Unity 6000.0.35f1**.
-2. Open `Assets/Scenes/ShapeNetScene.unity`.
-3. Set a small trial count and a fresh output directory on `TrialManager`, then enter Play Mode. The saved scene is configured for 100,000 trials.
-
-## Project layout
-
-- [Assets/Scripts](Assets/Scripts) — whisker animation, collisions, head movement, and recording.
-- [Assets/Scenes](Assets/Scenes) — Unity environment scenes.
-- [Assets/Editor](Assets/Editor) — launchers and validation utilities.
-- [Tools](Tools) — Python dataset checks and supporting scripts.
+- 1D: `prepare_matched_gaussian.py`, with `analyze_shared_contact_candidates.py`.
+- 2D: `matched_gaussian_2d.py`.
+- 3D: `matched_gaussian_3d.py`.
+- Expanded-box variants: `trim_expanded_box.py`, `condition_expanded_box.py`.
+- Conditioned 2.5-pixel extension: `extend_conditioned_2p5px.py`.
+- Common audit: `audit_matched_gaussian.py`.
